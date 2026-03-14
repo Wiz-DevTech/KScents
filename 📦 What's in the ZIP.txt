@@ -1,0 +1,30 @@
+📦 What's in the ZIP
+public/index.html — Full storefront with:
+
+Live product loading from API (falls back to static data if no backend yet)
+Product photos displayed when uploaded via admin; elegant bottle illustration when no photo
+Cart drawer with qty controls
+Checkout modal with all 4 payment methods: Cash App, PayPal, Zelle, Venmo — each shows the handle, link, and exact amount to send
+Customer review display + Leave a Review form (star rating, name, body — goes to admin for approval)
+Contact form saving to database + support@wizdevtech.com listed
+Footer: Developed by WizDevTech Business Solutions
+
+public/admin.html — Full admin panel with:
+
+Password login (KScents2024! for demo, or your real API key)
+Products: Add/edit/deactivate products, upload product photos, set bottle colors for when no photo exists
+Orders: See all orders, customer info, items ordered, update status (Pending → Confirmed → Shipped → Delivered)
+Feedback: Approve or reject customer reviews before they go live
+Messages: View all contact form submissions, one-click reply
+
+api/server.js — Express.js backend (deploy to Railway, Render, or Fly.io)
+db/schema.sql — PostgreSQL schema with all tables + seed data
+
+🚀 Deploying to Cloudflare
+
+Unzip → push the whole folder to GitHub
+Cloudflare Pages → connect repo → publish directory: public
+That's it — site goes live. Works in demo mode with no backend needed initially
+When ready, deploy the api/ folder to Railway/Render, then update const API_BASE = 'your-url' in both HTML files
+
+The README has step-by-step instructions for everything.

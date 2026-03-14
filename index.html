@@ -1,0 +1,1067 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>KScents — Body Oils · Shea Butter · Black Soap</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+/* ── CONFIG ────────────────────────────────────────── */
+:root {
+  --cream:#f5f0e8; --warm:#ede4d0; --amber:#c8903a; --gold:#d4a853;
+  --dark:#1a1208; --brown:#3d2b10; --mahogany:#5c3820; --muted:#7a6045;
+  --sand:#b8a07a; --soap:#4a3728; --shea:#c4914e; --text:#2a1e0d;
+  --serif:'Cormorant Garamond',Georgia,serif; --sans:'DM Sans',sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--cream);color:var(--text);font-family:var(--sans);font-size:15px;line-height:1.6;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button{cursor:pointer;font-family:var(--sans);border:none;background:none}
+img{display:block;max-width:100%;object-fit:cover}
+::-webkit-scrollbar{width:4px;height:4px}
+::-webkit-scrollbar-track{background:var(--warm)}
+::-webkit-scrollbar-thumb{background:var(--sand);border-radius:2px}
+
+/* ── NAV ── */
+nav{position:fixed;top:0;left:0;right:0;z-index:900;background:rgba(245,240,232,0.92);backdrop-filter:blur(16px);border-bottom:1px solid rgba(200,144,58,0.2);padding:0 5vw;height:68px;display:flex;align-items:center;justify-content:space-between}
+.nav-brand{font-family:var(--serif);font-size:26px;font-weight:300;letter-spacing:0.12em;color:var(--dark);text-transform:uppercase}
+.nav-brand span{color:var(--amber)}
+.nav-links{display:flex;gap:32px;list-style:none}
+.nav-links a{font-size:12px;letter-spacing:0.14em;text-transform:uppercase;color:var(--muted);transition:color .2s;font-weight:400}
+.nav-links a:hover{color:var(--amber)}
+.nav-right{display:flex;align-items:center;gap:12px}
+.nav-admin-btn{font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);padding:7px 14px;border:1px solid rgba(200,144,58,0.25);transition:all .2s}
+.nav-admin-btn:hover{border-color:var(--amber);color:var(--amber)}
+.cart-btn{position:relative;background:var(--dark);color:var(--cream);border:none;padding:10px 22px;font-size:11px;letter-spacing:0.14em;text-transform:uppercase;display:flex;align-items:center;gap:8px;transition:background .2s;font-family:var(--sans)}
+.cart-btn:hover{background:var(--brown)}
+.cart-count{background:var(--amber);color:var(--dark);border-radius:50%;width:18px;height:18px;font-size:10px;font-weight:500;display:flex;align-items:center;justify-content:center;transition:transform .2s}
+.cart-count.bump{animation:bump .3s ease}
+@keyframes bump{0%,100%{transform:scale(1)}50%{transform:scale(1.4)}}
+
+/* ── HERO ── */
+.hero{min-height:100vh;padding-top:68px;display:grid;grid-template-columns:1fr 1fr;position:relative;overflow:hidden}
+.hero-left{background:var(--dark);padding:10vw 6vw 8vw;display:flex;flex-direction:column;justify-content:center;position:relative}
+.hero-left::after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(45deg,transparent,transparent 40px,rgba(200,144,58,0.03) 40px,rgba(200,144,58,0.03) 41px)}
+.hero-eyebrow{font-size:11px;letter-spacing:0.22em;text-transform:uppercase;color:var(--gold);margin-bottom:24px;font-weight:400}
+.hero-title{font-family:var(--serif);font-size:clamp(48px,6vw,84px);font-weight:300;line-height:1.05;color:var(--cream);margin-bottom:32px;position:relative;z-index:1}
+.hero-title em{color:var(--gold);font-style:italic;font-weight:300}
+.hero-desc{color:var(--sand);font-size:15px;line-height:1.75;max-width:380px;margin-bottom:48px;position:relative;z-index:1}
+.hero-ctas{display:flex;gap:16px;flex-wrap:wrap;position:relative;z-index:1}
+.btn-primary{background:var(--amber);color:var(--dark);padding:14px 36px;font-size:12px;letter-spacing:0.14em;text-transform:uppercase;font-weight:500;font-family:var(--sans);transition:background .2s,transform .15s;display:inline-block;border:none;cursor:pointer}
+.btn-primary:hover{background:var(--gold);transform:translateY(-1px)}
+.btn-ghost{border:1px solid rgba(200,144,58,0.4);color:var(--sand);padding:13px 36px;font-size:12px;letter-spacing:0.14em;text-transform:uppercase;transition:border-color .2s,color .2s;display:inline-block;font-family:var(--sans)}
+.btn-ghost:hover{border-color:var(--amber);color:var(--cream)}
+.hero-right{background:var(--warm);position:relative;overflow:hidden;min-height:80vh}
+.hero-pattern{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);gap:1px;opacity:.6}
+.hero-tile{background:var(--cream);transition:background .6s}
+.hero-tile:nth-child(2n){background:var(--warm)}
+.hero-tile:nth-child(3n){background:#e8dcc8}
+.hero-visual{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;padding:40px}
+.hero-bottle{width:min(220px,50%);aspect-ratio:1/2.2;background:var(--dark);border-radius:8px 8px 20px 20px;position:relative;box-shadow:20px 30px 60px rgba(26,18,8,0.25);overflow:hidden}
+.hero-bottle::before{content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);width:40%;height:15%;background:var(--brown);border-radius:0 0 4px 4px}
+.hero-bottle-fill{position:absolute;bottom:0;left:0;right:0;height:65%;background:linear-gradient(180deg,rgba(200,144,58,0.6) 0%,rgba(92,56,32,0.9) 100%)}
+.hero-bottle-label{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:2;gap:6px}
+.bottle-brand{font-family:var(--serif);font-size:13px;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold)}
+.bottle-name{font-family:var(--serif);font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:rgba(245,240,232,0.5)}
+.hero-stats{display:flex;gap:32px}
+.hero-stat{text-align:center}
+.hero-stat-num{font-family:var(--serif);font-size:28px;font-weight:300;color:var(--brown);display:block}
+.hero-stat-label{font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted)}
+.hero-badge{position:absolute;bottom:40px;right:40px;background:var(--dark);color:var(--cream);padding:16px 20px;font-size:11px;letter-spacing:0.1em;text-transform:uppercase;max-width:160px;text-align:center;line-height:1.5}
+.hero-badge strong{display:block;font-family:var(--serif);font-size:18px;font-weight:300;color:var(--gold);margin-bottom:4px;letter-spacing:0.06em}
+
+/* ── MARQUEE ── */
+.marquee-strip{background:var(--amber);color:var(--dark);padding:14px 0;overflow:hidden;white-space:nowrap}
+.marquee-inner{display:inline-flex;animation:marquee 24s linear infinite;gap:0}
+.marquee-inner span{font-size:11px;letter-spacing:0.18em;text-transform:uppercase;font-weight:500;padding:0 40px}
+.marquee-inner span::after{content:'◆';margin-left:40px;opacity:.5}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ── SECTIONS ── */
+.section{padding:80px 5vw}
+.section-alt{background:var(--warm)}
+.section-dark{background:var(--dark);color:var(--cream)}
+.section-header{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:56px;flex-wrap:wrap;gap:16px}
+.section-label{font-size:10px;letter-spacing:0.24em;text-transform:uppercase;color:var(--amber);margin-bottom:12px;display:block}
+.section-title{font-family:var(--serif);font-size:clamp(32px,4vw,52px);font-weight:300;line-height:1.1;color:var(--dark)}
+.section-dark .section-title{color:var(--cream)}
+.section-title em{font-style:italic;color:var(--amber)}
+.see-all{font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:var(--amber);border-bottom:1px solid var(--amber);padding-bottom:2px;transition:opacity .2s}
+.see-all:hover{opacity:.7}
+
+/* ── FILTER TABS ── */
+.filter-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:40px}
+.filter-tab{padding:8px 20px;font-size:11px;letter-spacing:0.12em;text-transform:uppercase;border:1px solid rgba(122,96,69,0.3);color:var(--muted);background:none;transition:all .2s;font-family:var(--sans)}
+.filter-tab.active,.filter-tab:hover{background:var(--dark);color:var(--cream);border-color:var(--dark)}
+
+/* ── PRODUCT GRID ── */
+.product-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:2px}
+.product-card{background:var(--cream);position:relative;overflow:hidden;cursor:pointer;transition:transform .3s}
+.section-alt .product-card{background:var(--warm)}
+.product-card:hover{transform:translateY(-4px)}
+.product-card:hover .product-card-img-wrap::after{opacity:1}
+.product-card:hover .quick-add{opacity:1;transform:translateY(0)}
+.product-card-img-wrap{aspect-ratio:3/4;background:var(--warm);position:relative;overflow:hidden}
+.section-alt .product-card-img-wrap{background:var(--cream)}
+.product-card-img-wrap::after{content:'';position:absolute;inset:0;background:rgba(26,18,8,0.08);opacity:0;transition:opacity .3s}
+.product-card-img-wrap img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.product-visual{width:100%;height:100%;display:flex;align-items:center;justify-content:center;position:relative}
+.product-bottle{width:55%;aspect-ratio:1/2.4;border-radius:6px 6px 14px 14px;position:relative;transition:transform .4s ease;overflow:hidden}
+.product-card:hover .product-bottle{transform:scale(1.04) translateY(-4px)}
+.product-bottle::before{content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);width:35%;height:12%;border-radius:0 0 3px 3px;opacity:.6}
+.product-bottle-inner{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:16px 8px}
+.p-brand{font-family:var(--serif);font-size:10px;letter-spacing:0.22em;text-transform:uppercase}
+.p-name{font-family:var(--serif);font-size:8px;letter-spacing:0.1em;text-transform:uppercase;opacity:.6;text-align:center}
+.product-badge{position:absolute;top:16px;left:16px;background:var(--dark);color:var(--gold);padding:4px 10px;font-size:9px;letter-spacing:0.12em;text-transform:uppercase;z-index:2}
+.quick-add{position:absolute;bottom:0;left:0;right:0;background:var(--dark);color:var(--cream);padding:14px;font-size:11px;letter-spacing:0.14em;text-transform:uppercase;opacity:0;transform:translateY(8px);transition:opacity .3s,transform .3s;z-index:3;font-family:var(--sans);font-weight:500}
+.quick-add:hover{background:var(--amber);color:var(--dark)}
+.product-info{padding:20px 20px 24px}
+.product-for{font-size:10px;letter-spacing:0.16em;text-transform:uppercase;color:var(--sand);margin-bottom:6px}
+.product-name{font-family:var(--serif);font-size:22px;font-weight:400;color:var(--dark);margin-bottom:4px;line-height:1.2}
+.product-sub{font-size:12px;color:var(--muted);margin-bottom:12px}
+.product-price{font-family:var(--serif);font-size:20px;font-weight:300;color:var(--amber)}
+.product-size{font-size:11px;color:var(--sand);margin-top:4px}
+.product-loading{text-align:center;padding:80px;color:var(--muted);font-family:var(--serif);font-size:20px;font-weight:300;grid-column:1/-1}
+
+/* ── INGREDIENTS ── */
+.ingredients-strip{padding:64px 5vw;background:var(--dark)}
+.ingredients-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:2px;margin-top:48px}
+.ingredient-card{background:rgba(255,255,255,0.04);border:1px solid rgba(200,144,58,0.12);padding:32px 24px;text-align:center;transition:border-color .2s,background .2s}
+.ingredient-card:hover{border-color:rgba(200,144,58,0.4);background:rgba(200,144,58,0.06)}
+.ingredient-icon{width:48px;height:48px;border-radius:50%;background:rgba(200,144,58,0.15);display:flex;align-items:center;justify-content:center;margin:0 auto 16px;font-size:22px}
+.ingredient-name{font-family:var(--serif);font-size:18px;font-weight:300;color:var(--cream);margin-bottom:8px}
+.ingredient-desc{font-size:12px;color:var(--sand);line-height:1.6}
+
+/* ── ABOUT ── */
+.about-strip{display:grid;grid-template-columns:1fr 1fr;min-height:520px}
+.about-text{padding:80px 6vw;background:var(--mahogany);display:flex;flex-direction:column;justify-content:center}
+.about-visual{background:var(--warm);position:relative;overflow:hidden;min-height:400px}
+.about-pattern{position:absolute;inset:0;display:grid;grid-template-columns:repeat(5,1fr);grid-template-rows:repeat(5,1fr);gap:2px}
+.about-tile{transition:background .8s}
+.about-tile:nth-child(odd){background:var(--cream)}
+.about-tile:nth-child(even){background:var(--warm)}
+.about-tile:nth-child(3n){background:rgba(200,144,58,0.12)}
+.about-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px}
+.about-monogram{width:120px;height:120px;border:2px solid var(--amber);border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.about-mono-letter{font-family:var(--serif);font-size:48px;font-weight:300;color:var(--amber);line-height:1}
+.about-mono-sub{font-size:9px;letter-spacing:0.2em;text-transform:uppercase;color:var(--muted)}
+.about-text .section-label{color:var(--gold)}
+.about-text .section-title{color:var(--cream);font-size:clamp(28px,3.5vw,44px)}
+.about-text p{color:rgba(245,240,232,0.65);line-height:1.8;margin-top:20px;font-size:14px;max-width:420px}
+.about-phone{margin-top:32px;display:flex;align-items:center;gap:12px}
+.phone-icon{width:40px;height:40px;background:rgba(200,144,58,0.2);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
+.phone-label{font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:var(--sand);display:block;margin-bottom:3px}
+.phone-num{font-family:var(--serif);font-size:22px;font-weight:300;color:var(--cream)}
+
+/* ── TESTIMONIALS ── */
+.testimonials{padding:80px 5vw;background:var(--cream)}
+.testimonial-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px;margin-top:48px}
+.testimonial-card{border:1px solid rgba(200,144,58,0.2);padding:32px;position:relative}
+.testimonial-card::before{content:'"';font-family:var(--serif);font-size:80px;line-height:1;color:var(--amber);opacity:.3;position:absolute;top:12px;left:24px}
+.testimonial-text{font-family:var(--serif);font-size:17px;line-height:1.65;color:var(--brown);font-style:italic;margin-bottom:20px;padding-top:20px;position:relative;z-index:1}
+.testimonial-author{font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted)}
+.stars{color:var(--amber);font-size:13px;margin-bottom:8px}
+
+/* ── FEEDBACK FORM ── */
+.feedback-section{padding:80px 5vw;background:var(--warm)}
+.feedback-form-card{background:var(--cream);border:1px solid rgba(200,144,58,0.2);padding:40px;max-width:680px;margin:0 auto}
+.star-input{display:flex;gap:6px;margin-bottom:6px}
+.star-input span{font-size:28px;cursor:pointer;color:#ccc;transition:color .15s;user-select:none}
+.star-input span.active,.star-input span:hover{color:var(--amber)}
+
+/* ── CONTACT ── */
+.contact-strip{background:var(--dark);padding:80px 5vw;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.contact-info .section-title{color:var(--cream)}
+.contact-info p{color:var(--sand);margin-top:20px;line-height:1.8;font-size:14px;max-width:400px}
+.contact-details{margin-top:40px;display:flex;flex-direction:column;gap:20px}
+.contact-item{display:flex;gap:16px;align-items:flex-start}
+.contact-item-icon{width:36px;height:36px;border:1px solid rgba(200,144,58,0.3);display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0}
+.contact-item-label{font-size:10px;letter-spacing:0.14em;text-transform:uppercase;color:var(--sand);display:block;margin-bottom:3px}
+.contact-item-val{font-family:var(--serif);font-size:20px;font-weight:300;color:var(--cream)}
+.contact-item-val a{color:var(--amber)}
+.contact-form-card{background:rgba(255,255,255,0.04);border:1px solid rgba(200,144,58,0.2);padding:40px}
+.form-row{margin-bottom:20px}
+.form-label{display:block;font-size:10px;letter-spacing:0.14em;text-transform:uppercase;color:var(--sand);margin-bottom:8px}
+.form-input{width:100%;background:rgba(255,255,255,0.05);border:1px solid rgba(200,144,58,0.2);color:var(--cream);padding:12px 14px;font-size:14px;font-family:var(--sans);outline:none;transition:border-color .2s}
+.form-input:focus{border-color:var(--amber)}
+.form-input::placeholder{color:rgba(200,160,120,0.4)}
+textarea.form-input{resize:vertical;min-height:100px}
+.form-submit{width:100%;background:var(--amber);color:var(--dark);padding:14px;font-size:12px;letter-spacing:0.14em;text-transform:uppercase;font-weight:500;transition:background .2s;font-family:var(--sans);margin-top:8px;border:none;cursor:pointer}
+.form-submit:hover{background:var(--gold)}
+.form-input-dark{width:100%;background:rgba(255,255,255,0.05);border:1px solid rgba(200,144,58,0.2);color:var(--cream);padding:12px 14px;font-size:14px;font-family:var(--sans);outline:none;transition:border-color .2s}
+
+/* ── FOOTER ── */
+footer{background:var(--soap);color:rgba(245,240,232,0.5);padding:48px 5vw 32px}
+.footer-top{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:40px;padding-bottom:40px;border-bottom:1px solid rgba(200,144,58,0.15);margin-bottom:32px}
+.footer-brand{font-family:var(--serif);font-size:28px;font-weight:300;letter-spacing:0.1em;text-transform:uppercase;color:var(--cream)}
+.footer-brand span{color:var(--amber)}
+.footer-tagline{font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:var(--sand);margin-top:6px}
+.footer-links{display:flex;gap:48px;flex-wrap:wrap}
+.footer-col h4{font-size:10px;letter-spacing:0.18em;text-transform:uppercase;color:var(--sand);margin-bottom:16px;font-weight:500}
+.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:10px}
+.footer-col li a{font-size:13px;color:rgba(245,240,232,0.4);transition:color .2s}
+.footer-col li a:hover{color:var(--cream)}
+.footer-bottom{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.footer-copy{font-size:12px}
+.footer-owner{font-family:var(--serif);font-size:14px;font-weight:300;color:var(--sand);letter-spacing:0.06em}
+.footer-dev{font-size:11px;color:rgba(245,240,232,0.3);margin-top:8px;text-align:right}
+.footer-dev a{color:rgba(200,144,58,0.6);transition:color .2s}
+.footer-dev a:hover{color:var(--amber)}
+
+/* ── CART DRAWER ── */
+.cart-overlay{position:fixed;inset:0;background:rgba(26,18,8,0.6);z-index:950;opacity:0;pointer-events:none;transition:opacity .3s}
+.cart-overlay.open{opacity:1;pointer-events:all}
+.cart-drawer{position:fixed;top:0;right:0;bottom:0;width:460px;max-width:100vw;background:var(--cream);z-index:960;transform:translateX(100%);transition:transform .35s cubic-bezier(0.4,0,0.2,1);display:flex;flex-direction:column;overflow:hidden}
+.cart-drawer.open{transform:translateX(0)}
+.cart-drawer-header{padding:24px 24px 20px;border-bottom:1px solid rgba(200,144,58,0.2);display:flex;align-items:center;justify-content:space-between}
+.cart-drawer-title{font-family:var(--serif);font-size:24px;font-weight:300;color:var(--dark)}
+.cart-close{width:36px;height:36px;display:flex;align-items:center;justify-content:center;border:1px solid rgba(200,144,58,0.3);color:var(--muted);font-size:18px;transition:all .2s}
+.cart-close:hover{background:var(--dark);color:var(--cream);border-color:var(--dark)}
+.cart-items{flex:1;overflow-y:auto;padding:20px 24px}
+.cart-empty{text-align:center;padding:60px 20px}
+.cart-empty-icon{font-size:48px;margin-bottom:16px;opacity:.3}
+.cart-empty p{font-family:var(--serif);font-size:20px;font-weight:300;color:var(--muted)}
+.cart-item{display:flex;gap:16px;padding:16px 0;border-bottom:1px solid rgba(200,144,58,0.12)}
+.cart-item-thumb{width:64px;height:80px;border-radius:4px;overflow:hidden;flex-shrink:0;display:flex;align-items:center;justify-content:center}
+.cart-item-info{flex:1}
+.cart-item-name{font-family:var(--serif);font-size:16px;font-weight:400;color:var(--dark);line-height:1.2}
+.cart-item-sub{font-size:11px;color:var(--muted);margin-top:4px}
+.cart-item-qty{display:flex;align-items:center;gap:8px;margin-top:10px}
+.qty-btn{width:26px;height:26px;border:1px solid rgba(200,144,58,0.3);display:flex;align-items:center;justify-content:center;font-size:14px;color:var(--muted);transition:all .15s}
+.qty-btn:hover{background:var(--dark);color:var(--cream);border-color:var(--dark)}
+.qty-num{font-size:14px;font-weight:500;min-width:20px;text-align:center}
+.cart-item-price{font-family:var(--serif);font-size:18px;font-weight:300;color:var(--amber);align-self:flex-start}
+.remove-item{color:var(--muted);font-size:10px;letter-spacing:0.12em;text-transform:uppercase;margin-top:8px;display:block;transition:color .2s}
+.remove-item:hover{color:#c0392b}
+.cart-footer{padding:20px 24px 28px;border-top:1px solid rgba(200,144,58,0.2)}
+.cart-total{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+.cart-total-label{font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:var(--muted)}
+.cart-total-amount{font-family:var(--serif);font-size:28px;font-weight:300;color:var(--dark)}
+.checkout-btn{width:100%;background:var(--dark);color:var(--cream);padding:16px;font-size:12px;letter-spacing:0.18em;text-transform:uppercase;font-weight:500;transition:background .2s;font-family:var(--sans);margin-bottom:10px;border:none;cursor:pointer}
+.checkout-btn:hover{background:var(--amber);color:var(--dark)}
+.continue-btn{width:100%;border:1px solid rgba(200,144,58,0.3);color:var(--muted);padding:12px;font-size:11px;letter-spacing:0.14em;text-transform:uppercase;transition:all .2s;font-family:var(--sans);background:none;cursor:pointer}
+.continue-btn:hover{border-color:var(--amber);color:var(--amber)}
+
+/* ── CHECKOUT MODAL ── */
+.modal-overlay{position:fixed;inset:0;background:rgba(26,18,8,0.75);z-index:1000;opacity:0;pointer-events:none;transition:opacity .3s;display:flex;align-items:center;justify-content:center;padding:20px}
+.modal-overlay.open{opacity:1;pointer-events:all}
+.modal{background:var(--cream);width:100%;max-width:580px;max-height:90vh;overflow-y:auto;position:relative}
+.modal-header{padding:28px 32px 20px;border-bottom:1px solid rgba(200,144,58,0.2);display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:var(--cream);z-index:1}
+.modal-title{font-family:var(--serif);font-size:26px;font-weight:300;color:var(--dark)}
+.modal-close{width:36px;height:36px;display:flex;align-items:center;justify-content:center;border:1px solid rgba(200,144,58,0.3);color:var(--muted);font-size:18px;transition:all .2s;background:none;cursor:pointer}
+.modal-close:hover{background:var(--dark);color:var(--cream)}
+.modal-body{padding:28px 32px}
+.modal-section{margin-bottom:28px}
+.modal-section-title{font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:var(--amber);margin-bottom:16px;font-weight:500}
+.payment-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px}
+.payment-option{border:2px solid rgba(200,144,58,0.2);padding:16px 12px;text-align:center;cursor:pointer;transition:all .2s;position:relative}
+.payment-option:hover{border-color:var(--amber)}
+.payment-option.selected{border-color:var(--amber);background:rgba(200,144,58,0.06)}
+.payment-option input{position:absolute;opacity:0;pointer-events:none}
+.payment-icon{font-size:22px;display:block;margin-bottom:6px}
+.payment-name{font-size:12px;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:var(--dark)}
+.payment-handle{font-size:11px;color:var(--muted);margin-top:3px}
+.payment-instructions{background:rgba(200,144,58,0.08);border:1px solid rgba(200,144,58,0.25);padding:16px;font-size:13px;color:var(--brown);line-height:1.6;margin-bottom:20px;display:none}
+.payment-instructions.show{display:block}
+.payment-instructions strong{color:var(--dark);display:block;margin-bottom:4px}
+.order-summary{background:var(--warm);padding:20px;margin-bottom:20px}
+.order-summary-item{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid rgba(200,144,58,0.1);font-size:13px}
+.order-summary-total{display:flex;justify-content:space-between;padding-top:12px;font-family:var(--serif);font-size:20px;font-weight:300}
+.co-input{width:100%;background:var(--warm);border:1px solid rgba(200,144,58,0.25);color:var(--text);padding:11px 14px;font-size:14px;font-family:var(--sans);outline:none;transition:border-color .2s;margin-bottom:12px}
+.co-input:focus{border-color:var(--amber)}
+.co-input::placeholder{color:var(--muted)}
+.place-order-btn{width:100%;background:var(--dark);color:var(--cream);padding:18px;font-size:13px;letter-spacing:0.18em;text-transform:uppercase;font-weight:500;transition:background .2s;font-family:var(--sans);border:none;cursor:pointer;margin-top:8px}
+.place-order-btn:hover{background:var(--amber);color:var(--dark)}
+.place-order-btn:disabled{opacity:.5;cursor:not-allowed}
+.success-state{text-align:center;padding:40px 20px}
+.success-state .check{font-size:56px;margin-bottom:20px}
+.success-state h3{font-family:var(--serif);font-size:28px;font-weight:300;color:var(--dark);margin-bottom:12px}
+.success-state p{color:var(--muted);line-height:1.7;max-width:380px;margin:0 auto 24px}
+
+/* ── TOAST ── */
+.toast{position:fixed;bottom:28px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--dark);color:var(--cream);padding:14px 28px;font-size:13px;letter-spacing:0.06em;z-index:1100;transition:transform .3s cubic-bezier(0.4,0,0.2,1),opacity .3s;opacity:0;white-space:nowrap;border-left:3px solid var(--amber);max-width:90vw;white-space:normal;text-align:center}
+.toast.show{transform:translateX(-50%) translateY(0);opacity:1}
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+.animate-up{animation:fadeUp .7s ease both}
+.animate-up:nth-child(1){animation-delay:.1s}
+.animate-up:nth-child(2){animation-delay:.2s}
+.animate-up:nth-child(3){animation-delay:.3s}
+.animate-up:nth-child(4){animation-delay:.4s}
+
+/* ── RESPONSIVE ── */
+@media(max-width:900px){
+  .hero{grid-template-columns:1fr}
+  .hero-right{display:none}
+  .about-strip{grid-template-columns:1fr}
+  .contact-strip{grid-template-columns:1fr;gap:40px}
+  .nav-links{display:none}
+  .footer-links{flex-direction:column;gap:32px}
+  .payment-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:600px){
+  .section{padding:56px 6vw}
+  .cart-drawer{width:100vw}
+  .modal-body,.modal-header{padding-left:20px;padding-right:20px}
+  .payment-grid{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- ── NAV ──────────────────────────────── -->
+<nav>
+  <a href="#" class="nav-brand">K<span>S</span>cents</a>
+  <ul class="nav-links">
+    <li><a href="#products">Shop</a></li>
+    <li><a href="#ingredients">Ingredients</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="nav-right">
+    <button class="nav-admin-btn" onclick="window.location.href='admin.html'">Admin</button>
+    <button class="cart-btn" onclick="openCart()">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+      Bag <span class="cart-count" id="cart-count">0</span>
+    </button>
+  </div>
+</nav>
+
+<!-- ── HERO ──────────────────────────────── -->
+<section class="hero" id="home">
+  <div class="hero-left">
+    <div class="hero-eyebrow">Kelvin Abney · KScents Collection</div>
+    <h1 class="hero-title animate-up">Skin that<br/><em>breathes</em><br/>luxury.</h1>
+    <p class="hero-desc animate-up">Premium body oils crafted with authentic Shea Butter and Black Soap — nourishing formulas for women and men who demand the best.</p>
+    <div class="hero-ctas animate-up">
+      <a href="#products" class="btn-primary">Shop Now</a>
+      <a href="#about" class="btn-ghost">Our Story</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-pattern">
+      <div class="hero-tile"></div><div class="hero-tile"></div><div class="hero-tile"></div>
+      <div class="hero-tile"></div><div class="hero-tile"></div><div class="hero-tile"></div>
+      <div class="hero-tile"></div><div class="hero-tile"></div><div class="hero-tile"></div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-bottle">
+        <div class="hero-bottle-fill"></div>
+        <div class="hero-bottle-label">
+          <span class="bottle-brand">KScents</span>
+          <span class="bottle-name">Shea Butter Oil</span>
+        </div>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat"><span class="hero-stat-num">8+</span><span class="hero-stat-label">Formulas</span></div>
+        <div class="hero-stat"><span class="hero-stat-num">100%</span><span class="hero-stat-label">Natural</span></div>
+        <div class="hero-stat"><span class="hero-stat-num">★4.9</span><span class="hero-stat-label">Rating</span></div>
+      </div>
+    </div>
+    <div class="hero-badge"><strong>Handcrafted</strong>Small-batch · Orlando FL</div>
+  </div>
+</section>
+
+<!-- ── MARQUEE ──────────────────────────── -->
+<div class="marquee-strip">
+  <div class="marquee-inner">
+    <span>Shea Butter</span><span>Black Soap</span><span>Body Oils</span><span>Rose Extract</span>
+    <span>Cedarwood</span><span>Raw Honey</span><span>Jojoba Oil</span><span>Vitamin E</span>
+    <span>Shea Butter</span><span>Black Soap</span><span>Body Oils</span><span>Rose Extract</span>
+    <span>Cedarwood</span><span>Raw Honey</span><span>Jojoba Oil</span><span>Vitamin E</span>
+  </div>
+</div>
+
+<!-- ── PRODUCTS ──────────────────────────── -->
+<section class="section" id="products">
+  <div class="section-header">
+    <div>
+      <span class="section-label">The Collection</span>
+      <h2 class="section-title">Shop <em>KScents</em></h2>
+    </div>
+  </div>
+  <div class="filter-tabs" id="filter-tabs">
+    <button class="filter-tab active" onclick="filterProducts('all',this)">All Products</button>
+    <button class="filter-tab" onclick="filterProducts('women',this)">For Women</button>
+    <button class="filter-tab" onclick="filterProducts('men',this)">For Men</button>
+    <button class="filter-tab" onclick="filterProducts('shea',this)">Shea Butter</button>
+    <button class="filter-tab" onclick="filterProducts('blacksoap',this)">Black Soap</button>
+  </div>
+  <div class="product-grid" id="product-grid">
+    <div class="product-loading">Loading products…</div>
+  </div>
+</section>
+
+<!-- ── INGREDIENTS ──────────────────────── -->
+<section class="ingredients-strip" id="ingredients">
+  <div>
+    <span class="section-label" style="color:var(--gold)">What's Inside</span>
+    <h2 class="section-title" style="color:var(--cream);font-family:var(--serif);font-size:clamp(32px,4vw,52px);font-weight:300">Key <em style="color:var(--amber);font-style:italic">Ingredients</em></h2>
+  </div>
+  <div class="ingredients-grid">
+    <div class="ingredient-card"><div class="ingredient-icon">🌿</div><div class="ingredient-name">Shea Butter</div><div class="ingredient-desc">Rich in vitamins A &amp; E — deeply moisturizes and repairs the skin barrier.</div></div>
+    <div class="ingredient-card"><div class="ingredient-icon">🫧</div><div class="ingredient-name">Black Soap</div><div class="ingredient-desc">West African tradition — gently cleanses, evens skin tone, reduces breakouts.</div></div>
+    <div class="ingredient-card"><div class="ingredient-icon">💧</div><div class="ingredient-name">Jojoba Oil</div><div class="ingredient-desc">Closely mirrors skin's natural sebum for weightless, non-greasy hydration.</div></div>
+    <div class="ingredient-card"><div class="ingredient-icon">🌸</div><div class="ingredient-name">Vitamin E</div><div class="ingredient-desc">Antioxidant powerhouse — shields skin from environmental damage.</div></div>
+    <div class="ingredient-card"><div class="ingredient-icon">✨</div><div class="ingredient-name">Aloe Vera</div><div class="ingredient-desc">Soothes, cools, and accelerates cell regeneration for radiant skin.</div></div>
+    <div class="ingredient-card"><div class="ingredient-icon">🌰</div><div class="ingredient-name">Argan Oil</div><div class="ingredient-desc">Liquid gold for skin — exceptional elasticity and deep nourishment.</div></div>
+  </div>
+</section>
+
+<!-- ── ABOUT ──────────────────────────────── -->
+<div class="about-strip" id="about">
+  <div class="about-text">
+    <span class="section-label">Our Story</span>
+    <h2 class="section-title">Crafted with <em>intention</em></h2>
+    <p>KScents was born from a passion for pure, effective skincare rooted in tradition. Every formula celebrates the power of natural ingredients — blended with care and purpose.</p>
+    <p>Our Shea Butter and Black Soap oils are made for people who take their skin seriously. Whether you're a woman who craves deep nourishment or a man who wants no-fuss skin health, KScents has a formula for you.</p>
+    <div class="about-phone">
+      <div class="phone-icon">📞</div>
+      <div>
+        <span class="phone-label">Call or Text Us</span>
+        <span class="phone-num">321-460-8761</span>
+      </div>
+    </div>
+  </div>
+  <div class="about-visual">
+    <div class="about-pattern" id="about-pattern"></div>
+    <div class="about-center">
+      <div class="about-monogram">
+        <span class="about-mono-letter">K</span>
+        <span class="about-mono-sub">Scents</span>
+      </div>
+      <div style="font-family:var(--serif);font-size:13px;letter-spacing:0.18em;text-transform:uppercase;color:var(--muted)">Est. 2024</div>
+    </div>
+  </div>
+</div>
+
+<!-- ── REVIEWS / FEEDBACK ──────────────── -->
+<section class="testimonials" id="reviews">
+  <div class="section-header">
+    <div>
+      <span class="section-label">Customer Reviews</span>
+      <h2 class="section-title">What people <em>say</em></h2>
+    </div>
+  </div>
+  <div class="testimonial-grid" id="testimonial-grid">
+    <!-- Static defaults, will be replaced with live feedback if API is available -->
+    <div class="testimonial-card">
+      <div class="stars">★★★★★</div>
+      <p class="testimonial-text">The Shea Butter Oil is everything. My skin has never felt this soft and hydrated — I've tried dozens of products and nothing compares.</p>
+      <span class="testimonial-author">Jasmine T. · Women's Shea Collection</span>
+    </div>
+    <div class="testimonial-card">
+      <div class="stars">★★★★★</div>
+      <p class="testimonial-text">As a man, I was skeptical about body oil. KScents changed my mind completely. The Black Soap formula absorbs fast and leaves zero residue.</p>
+      <span class="testimonial-author">Marcus W. · Men's Black Soap Oil</span>
+    </div>
+    <div class="testimonial-card">
+      <div class="stars">★★★★★</div>
+      <p class="testimonial-text">I buy a bottle every month without question. The scent, the texture, the results — absolute perfection. Kelvin really outdid himself.</p>
+      <span class="testimonial-author">Denise R. · Loyal Customer</span>
+    </div>
+  </div>
+</section>
+
+<!-- ── LEAVE FEEDBACK ──────────────────── -->
+<section class="feedback-section">
+  <div class="section-header" style="max-width:680px;margin:0 auto 32px">
+    <div>
+      <span class="section-label">Share Your Experience</span>
+      <h2 class="section-title">Leave a <em>review</em></h2>
+    </div>
+  </div>
+  <div class="feedback-form-card">
+    <div class="form-row">
+      <label class="form-label" style="color:var(--muted)">Your Rating</label>
+      <div class="star-input" id="star-input">
+        <span onclick="setRating(1)">★</span>
+        <span onclick="setRating(2)">★</span>
+        <span onclick="setRating(3)">★</span>
+        <span onclick="setRating(4)">★</span>
+        <span onclick="setRating(5)">★</span>
+      </div>
+    </div>
+    <div class="form-row">
+      <label class="form-label" style="color:var(--muted)">Your Name</label>
+      <input class="co-input" type="text" id="fb-name" placeholder="First name or nickname" style="background:var(--warm);color:var(--text)"/>
+    </div>
+    <div class="form-row">
+      <label class="form-label" style="color:var(--muted)">Your Review</label>
+      <textarea class="co-input" id="fb-body" placeholder="Tell us about your experience with KScents…" rows="4" style="resize:vertical;background:var(--warm);color:var(--text)"></textarea>
+    </div>
+    <button class="place-order-btn" style="background:var(--dark)" onclick="submitFeedback()">Submit Review</button>
+  </div>
+</section>
+
+<!-- ── CONTACT ──────────────────────────── -->
+<section class="contact-strip" id="contact">
+  <div class="contact-info">
+    <span class="section-label" style="color:var(--gold)">Get In Touch</span>
+    <h2 class="section-title" style="color:var(--cream);font-family:var(--serif);font-size:clamp(28px,3.5vw,44px);font-weight:300">We'd love to <em style="color:var(--amber);font-style:italic">hear from you</em></h2>
+    <p>Questions about your order, wholesale inquiries, or just want to talk skincare? Reach out anytime.</p>
+    <div class="contact-details">
+      <div class="contact-item">
+        <div class="contact-item-icon">📞</div>
+        <div><span class="contact-item-label">Phone / Text</span><span class="contact-item-val">321-460-8761</span></div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-item-icon">✉️</div>
+        <div><span class="contact-item-label">Support Email</span><span class="contact-item-val" style="font-size:16px"><a href="mailto:support@wizdevtech.com">support@wizdevtech.com</a></span></div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-item-icon">👤</div>
+        <div><span class="contact-item-label">Owner</span><span class="contact-item-val">Kelvin Abney</span></div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-item-icon">📦</div>
+        <div><span class="contact-item-label">Orders</span><span class="contact-item-val" style="font-size:15px">Ships within 3–5 business days</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="contact-form-card">
+    <div class="form-row">
+      <label class="form-label">Your Name</label>
+      <input class="form-input" type="text" placeholder="Full name" id="cf-name"/>
+    </div>
+    <div class="form-row">
+      <label class="form-label">Phone or Email</label>
+      <input class="form-input" type="text" placeholder="How can we reach you?" id="cf-contact"/>
+    </div>
+    <div class="form-row">
+      <label class="form-label">Message</label>
+      <textarea class="form-input" placeholder="What can we help you with?" id="cf-message"></textarea>
+    </div>
+    <button class="form-submit" onclick="submitContact()">Send Message</button>
+  </div>
+</section>
+
+<!-- ── FOOTER ──────────────────────────── -->
+<footer>
+  <div class="footer-top">
+    <div>
+      <div class="footer-brand">K<span>S</span>cents</div>
+      <div class="footer-tagline">Body Oils · Shea Butter · Black Soap</div>
+    </div>
+    <div class="footer-links">
+      <div class="footer-col">
+        <h4>Shop</h4>
+        <ul>
+          <li><a href="#products">Women's Collection</a></li>
+          <li><a href="#products">Men's Collection</a></li>
+          <li><a href="#products">Shea Butter</a></li>
+          <li><a href="#products">Black Soap</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#about">Our Story</a></li>
+          <li><a href="#ingredients">Ingredients</a></li>
+          <li><a href="#contact">Contact</a></li>
+          <li><a href="#reviews">Reviews</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Support</h4>
+        <ul>
+          <li><a href="mailto:support@wizdevtech.com">support@wizdevtech.com</a></li>
+          <li><a href="tel:3214608761">321-460-8761</a></li>
+          <li><a href="#">Shipping Policy</a></li>
+          <li><a href="#">Returns</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span class="footer-copy">© 2024 KScents · Kelvin Abney. All rights reserved.</span>
+    <span class="footer-owner">321-460-8761</span>
+  </div>
+  <div class="footer-dev" style="text-align:center;margin-top:16px">
+    Developed by <a href="https://wizdevtech.com" target="_blank">WizDevTech Business Solutions</a>
+  </div>
+</footer>
+
+<!-- ── CART OVERLAY + DRAWER ───────────── -->
+<div class="cart-overlay" id="cart-overlay" onclick="closeCart()"></div>
+<div class="cart-drawer" id="cart-drawer">
+  <div class="cart-drawer-header">
+    <span class="cart-drawer-title">Your Bag</span>
+    <button class="cart-close" onclick="closeCart()">✕</button>
+  </div>
+  <div class="cart-items" id="cart-items-list"></div>
+  <div class="cart-footer" id="cart-footer" style="display:none">
+    <div class="cart-total">
+      <span class="cart-total-label">Total</span>
+      <span class="cart-total-amount" id="cart-total">$0.00</span>
+    </div>
+    <button class="checkout-btn" onclick="openCheckout()">Proceed to Checkout</button>
+    <button class="continue-btn" onclick="closeCart()">Continue Shopping</button>
+  </div>
+</div>
+
+<!-- ── CHECKOUT MODAL ──────────────────── -->
+<div class="modal-overlay" id="checkout-modal">
+  <div class="modal" id="checkout-modal-inner">
+    <div class="modal-header">
+      <span class="modal-title">Checkout</span>
+      <button class="modal-close" onclick="closeCheckout()">✕</button>
+    </div>
+    <div class="modal-body" id="checkout-body">
+      <!-- Dynamically rendered -->
+    </div>
+  </div>
+</div>
+
+<!-- ── TOAST ───────────────────────────── -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ── CONFIG ─────────────────────────────────────────────────
+// Set to your deployed API URL, or leave as empty string to use
+// the static fallback product data (no backend needed for demo)
+const API_BASE = '';  // e.g. 'https://kscents-api.your-worker.workers.dev'
+
+// Payment handles — update these with real handles before launch
+const PAYMENT_CONFIG = {
+  cashapp: { handle: '$KScents', link: 'https://cash.app/$KScents', icon: '💸', label: 'Cash App' },
+  paypal:  { handle: 'paypal.me/KScents', link: 'https://paypal.me/KScents', icon: '🅿️', label: 'PayPal' },
+  zelle:   { handle: '321-460-8761', link: null, icon: '⚡', label: 'Zelle' },
+  venmo:   { handle: '@KScents', link: 'https://venmo.com/KScents', icon: '💜', label: 'Venmo' }
+};
+
+// Static fallback products (used if API is not configured)
+const STATIC_PRODUCTS = [
+  {id:1,name:'Rose Shea Oil',subtitle:'Shea Butter · Rose Extract',description:'A deeply nourishing Shea Butter oil infused with Rose Extract — perfect for silky, radiant skin.',price:28.00,size:'8 fl oz',category:['women','shea'],for_gender:'Women',badge:'Best Seller',bottle_color:'#5c2e3a',fill_color:'rgba(180,80,100,0.7)',text_color:'#f5c8d0',image_url:null,stock_qty:50},
+  {id:2,name:'Velvet Black Soap',subtitle:'Black Soap · Lavender',description:'African Black Soap oil with calming Lavender — cleanses and softens in one step.',price:26.00,size:'8 fl oz',category:['women','blacksoap'],for_gender:'Women',badge:null,bottle_color:'#2a1a10',fill_color:'rgba(40,25,15,0.8)',text_color:'#d4a070',image_url:null,stock_qty:40},
+  {id:3,name:'Charcoal Black Oil',subtitle:'Black Soap · Activated Charcoal',description:'Activated Charcoal meets Black Soap for a deep-pore cleanse with a clean, masculine finish.',price:26.00,size:'8 fl oz',category:['men','blacksoap'],for_gender:'Men',badge:'New',bottle_color:'#181818',fill_color:'rgba(20,20,20,0.85)',text_color:'#aaaaaa',image_url:null,stock_qty:35},
+  {id:4,name:'Cedar Shea Oil',subtitle:'Shea Butter · Cedarwood',description:'Warm cedarwood meets the deep hydration of Shea Butter — rugged, refined, powerful.',price:28.00,size:'8 fl oz',category:['men','shea'],for_gender:'Men',badge:null,bottle_color:'#3d2b10',fill_color:'rgba(120,70,20,0.75)',text_color:'#d4a853',image_url:null,stock_qty:30},
+  {id:5,name:'Honey Glow Oil',subtitle:'Shea Butter · Raw Honey',description:'Raw Honey and Shea Butter combine for the ultimate brightening and glow-enhancing body oil.',price:30.00,size:'8 fl oz',category:['women','shea'],for_gender:'Women',badge:'Fan Fave',bottle_color:'#7a4a10',fill_color:'rgba(200,130,30,0.75)',text_color:'#ffd580',image_url:null,stock_qty:45},
+  {id:6,name:'Midnight Shea',subtitle:'Shea Butter · Sandalwood',description:'Rich Sandalwood essence meets Shea Butter in a sophisticated, long-lasting oil for men.',price:30.00,size:'8 fl oz',category:['men','shea'],for_gender:'Men',badge:null,bottle_color:'#1a0a25',fill_color:'rgba(80,40,120,0.7)',text_color:'#c8a0e0',image_url:null,stock_qty:28},
+  {id:7,name:'Floral Black Soap',subtitle:'Black Soap · Jasmine',description:'Jasmine-infused Black Soap Oil that cleanses gently while leaving a delicate floral fragrance.',price:24.00,size:'6 fl oz',category:['women','blacksoap'],for_gender:'Women',badge:null,bottle_color:'#2d1a30',fill_color:'rgba(100,50,110,0.7)',text_color:'#e8b8f0',image_url:null,stock_qty:32},
+  {id:8,name:'Sport Black Soap',subtitle:'Black Soap · Eucalyptus',description:'Cooling Eucalyptus and Black Soap — designed for active skin. Post-workout perfection.',price:24.00,size:'6 fl oz',category:['men','blacksoap'],for_gender:'Men',badge:null,bottle_color:'#0d2010',fill_color:'rgba(30,80,40,0.75)',text_color:'#80d090',image_url:null,stock_qty:38}
+];
+
+// ── STATE ──────────────────────────────────────────────────
+let PRODUCTS = [];
+let cart = [];
+let currentFilter = 'all';
+let selectedRating = 5;
+
+// ── INIT ───────────────────────────────────────────────────
+async function init() {
+  // Build about tiles
+  const ap = document.getElementById('about-pattern');
+  for (let i = 0; i < 25; i++) {
+    const t = document.createElement('div');
+    t.className = 'about-tile';
+    ap.appendChild(t);
+  }
+
+  // Load products
+  await loadProducts();
+  renderCartItems();
+
+  // Try to load live reviews
+  if (API_BASE) loadFeedback();
+}
+
+async function loadProducts() {
+  if (API_BASE) {
+    try {
+      const r = await fetch(`${API_BASE}/api/products`);
+      PRODUCTS = await r.json();
+    } catch(e) {
+      PRODUCTS = STATIC_PRODUCTS;
+    }
+  } else {
+    PRODUCTS = STATIC_PRODUCTS;
+  }
+  renderProducts('all');
+}
+
+async function loadFeedback() {
+  try {
+    const r = await fetch(`${API_BASE}/api/feedback`);
+    const items = await r.json();
+    if (!items.length) return;
+    const grid = document.getElementById('testimonial-grid');
+    grid.innerHTML = items.map(f => `
+      <div class="testimonial-card">
+        <div class="stars">${'★'.repeat(f.rating)}${'☆'.repeat(5-f.rating)}</div>
+        <p class="testimonial-text">${escHtml(f.body)}</p>
+        <span class="testimonial-author">${escHtml(f.guest_name || 'Customer')}${f.product_name ? ' · '+escHtml(f.product_name) : ''}</span>
+      </div>
+    `).join('');
+  } catch(e) {}
+}
+
+// ── PRODUCTS ───────────────────────────────────────────────
+function renderProducts(filter) {
+  const grid = document.getElementById('product-grid');
+  const filtered = filter === 'all' ? PRODUCTS : PRODUCTS.filter(p => Array.isArray(p.category) ? p.category.includes(filter) : false);
+  if (!filtered.length) {
+    grid.innerHTML = '<div class="product-loading">No products found.</div>';
+    return;
+  }
+  grid.innerHTML = filtered.map(p => {
+    const imgHtml = p.image_url
+      ? `<img src="${API_BASE}${p.image_url}" alt="${escHtml(p.name)}" loading="lazy"/>`
+      : `<div class="product-visual">
+           <div class="product-bottle" style="background:${p.bottle_color}">
+             <div style="position:absolute;bottom:0;left:0;right:0;height:60%;background:${p.fill_color}"></div>
+             <div style="position:absolute;top:0;left:50%;transform:translateX(-50%);width:30%;height:10%;background:${p.bottle_color};filter:brightness(.7);border-radius:0 0 3px 3px"></div>
+             <div class="product-bottle-inner">
+               <span class="p-brand" style="color:${p.text_color}">KScents</span>
+               <span class="p-name" style="color:${p.text_color}">${escHtml(p.name)}</span>
+             </div>
+           </div>
+         </div>`;
+    return `
+    <div class="product-card animate-up" data-id="${p.id}">
+      <div class="product-card-img-wrap">
+        ${imgHtml}
+        ${p.badge ? `<div class="product-badge">${escHtml(p.badge)}</div>` : ''}
+        <button class="quick-add" onclick="addToCart(${p.id},event)">+ Add to Bag</button>
+      </div>
+      <div class="product-info">
+        <div class="product-for">${escHtml(p.for_gender || '')}</div>
+        <div class="product-name">${escHtml(p.name)}</div>
+        <div class="product-sub">${escHtml(p.subtitle||p.sub||'')}</div>
+        <div class="product-price">$${Number(p.price).toFixed(2)}</div>
+        <div class="product-size">${escHtml(p.size||'')}</div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function filterProducts(filter, btn) {
+  currentFilter = filter;
+  document.querySelectorAll('.filter-tab').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  renderProducts(filter);
+}
+
+// ── CART ───────────────────────────────────────────────────
+function addToCart(productId, e) {
+  if (e) e.stopPropagation();
+  const product = PRODUCTS.find(p => p.id === productId);
+  if (!product) return;
+  const existing = cart.find(i => i.id === productId);
+  if (existing) existing.qty++;
+  else cart.push({...product, qty:1});
+  updateCartUI();
+  showToast(`${product.name} added to bag`);
+  const countEl = document.getElementById('cart-count');
+  countEl.classList.remove('bump');
+  void countEl.offsetWidth;
+  countEl.classList.add('bump');
+}
+
+function removeFromCart(productId) {
+  cart = cart.filter(i => i.id !== productId);
+  updateCartUI();
+  renderCartItems();
+}
+
+function changeQty(productId, delta) {
+  const item = cart.find(i => i.id === productId);
+  if (!item) return;
+  item.qty += delta;
+  if (item.qty <= 0) { removeFromCart(productId); return; }
+  updateCartUI();
+  renderCartItems();
+}
+
+function updateCartUI() {
+  const total = cart.reduce((s,i) => s+i.qty, 0);
+  document.getElementById('cart-count').textContent = total;
+  renderCartItems();
+}
+
+function renderCartItems() {
+  const list = document.getElementById('cart-items-list');
+  const footer = document.getElementById('cart-footer');
+  if (!cart.length) {
+    list.innerHTML = `<div class="cart-empty"><div class="cart-empty-icon">🛍</div><p>Your bag is empty</p></div>`;
+    footer.style.display = 'none';
+    return;
+  }
+  footer.style.display = 'block';
+  const totalAmt = cart.reduce((s,i) => s+i.price*i.qty, 0);
+  document.getElementById('cart-total').textContent = '$'+totalAmt.toFixed(2);
+  list.innerHTML = cart.map(item => {
+    const thumbHtml = item.image_url
+      ? `<img src="${API_BASE}${item.image_url}" alt="${escHtml(item.name)}" style="width:100%;height:100%;object-fit:cover"/>`
+      : `<div style="width:40px;height:56px;background:${item.bottle_color};border-radius:3px 3px 8px 8px;position:relative;overflow:hidden">
+           <div style="position:absolute;bottom:0;left:0;right:0;height:55%;background:${item.fill_color}"></div>
+         </div>`;
+    return `
+    <div class="cart-item">
+      <div class="cart-item-thumb" style="background:${item.bottle_color}">${thumbHtml}</div>
+      <div class="cart-item-info">
+        <div class="cart-item-name">${escHtml(item.name)}</div>
+        <div class="cart-item-sub">${escHtml(item.for_gender||item.for||'')} · ${escHtml(item.size||'')}</div>
+        <div class="cart-item-qty">
+          <button class="qty-btn" onclick="changeQty(${item.id},-1)">−</button>
+          <span class="qty-num">${item.qty}</span>
+          <button class="qty-btn" onclick="changeQty(${item.id},1)">+</button>
+        </div>
+        <button class="remove-item" onclick="removeFromCart(${item.id})">Remove</button>
+      </div>
+      <div class="cart-item-price">$${(item.price*item.qty).toFixed(2)}</div>
+    </div>`;
+  }).join('');
+}
+
+function openCart() {
+  document.getElementById('cart-drawer').classList.add('open');
+  document.getElementById('cart-overlay').classList.add('open');
+  renderCartItems();
+}
+
+function closeCart() {
+  document.getElementById('cart-drawer').classList.remove('open');
+  document.getElementById('cart-overlay').classList.remove('open');
+}
+
+// ── CHECKOUT ───────────────────────────────────────────────
+let selectedPayment = 'cashapp';
+
+function openCheckout() {
+  if (!cart.length) return;
+  closeCart();
+  renderCheckoutModal();
+  document.getElementById('checkout-modal').classList.add('open');
+}
+
+function closeCheckout() {
+  document.getElementById('checkout-modal').classList.remove('open');
+}
+
+function renderCheckoutModal() {
+  const total = cart.reduce((s,i) => s+i.price*i.qty, 0);
+  const summaryRows = cart.map(i => `
+    <div class="order-summary-item">
+      <span>${escHtml(i.name)} × ${i.qty}</span>
+      <span>$${(i.price*i.qty).toFixed(2)}</span>
+    </div>`).join('');
+
+  const paymentOptions = Object.entries(PAYMENT_CONFIG).map(([key,cfg]) => `
+    <div class="payment-option${selectedPayment===key?' selected':''}" onclick="selectPayment('${key}')">
+      <input type="radio" name="payment" value="${key}" ${selectedPayment===key?'checked':''}>
+      <span class="payment-icon">${cfg.icon}</span>
+      <div class="payment-name">${cfg.label}</div>
+      <div class="payment-handle">${cfg.handle}</div>
+    </div>`).join('');
+
+  document.getElementById('checkout-body').innerHTML = `
+    <div class="modal-section">
+      <div class="modal-section-title">Order Summary</div>
+      <div class="order-summary">
+        ${summaryRows}
+        <div class="order-summary-total">
+          <span>Total</span>
+          <span>$${total.toFixed(2)}</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-section">
+      <div class="modal-section-title">Your Information</div>
+      <input class="co-input" type="text" id="co-name" placeholder="Full Name *"/>
+      <input class="co-input" type="email" id="co-email" placeholder="Email Address *"/>
+      <input class="co-input" type="tel" id="co-phone" placeholder="Phone Number"/>
+      <textarea class="co-input" id="co-address" placeholder="Shipping Address *" rows="2"></textarea>
+    </div>
+
+    <div class="modal-section">
+      <div class="modal-section-title">Choose Payment Method</div>
+      <div class="payment-grid">${paymentOptions}</div>
+      <div class="payment-instructions" id="payment-instructions"></div>
+    </div>
+
+    <button class="place-order-btn" id="place-order-btn" onclick="placeOrder()">Place Order</button>
+    <p style="font-size:12px;color:var(--muted);text-align:center;margin-top:12px;line-height:1.6">
+      After placing your order, you'll receive payment instructions to complete your purchase.<br/>
+      Questions? <a href="mailto:support@wizdevtech.com" style="color:var(--amber)">support@wizdevtech.com</a>
+    </p>
+  `;
+  updatePaymentInstructions();
+}
+
+function selectPayment(key) {
+  selectedPayment = key;
+  document.querySelectorAll('.payment-option').forEach(el => {
+    el.classList.toggle('selected', el.querySelector('input').value === key);
+  });
+  updatePaymentInstructions();
+}
+
+function updatePaymentInstructions() {
+  const el = document.getElementById('payment-instructions');
+  if (!el) return;
+  const cfg = PAYMENT_CONFIG[selectedPayment];
+  const total = cart.reduce((s,i) => s+i.price*i.qty, 0);
+  let html = '';
+  switch(selectedPayment) {
+    case 'cashapp':
+      html = `<strong>💸 Pay via Cash App</strong>Send $${total.toFixed(2)} to <strong>${cfg.handle}</strong>${cfg.link?` · <a href="${cfg.link}" target="_blank" style="color:var(--amber)">Open Cash App</a>`:''}`;
+      break;
+    case 'paypal':
+      html = `<strong>🅿️ Pay via PayPal</strong>Send $${total.toFixed(2)} to <strong>${cfg.handle}</strong>${cfg.link?` · <a href="${cfg.link}/${total.toFixed(2)}" target="_blank" style="color:var(--amber)">Open PayPal</a>`:''}`;
+      break;
+    case 'zelle':
+      html = `<strong>⚡ Pay via Zelle</strong>Send $${total.toFixed(2)} to <strong>${cfg.handle}</strong> (Kelvin Abney) using your bank's app.`;
+      break;
+    case 'venmo':
+      html = `<strong>💜 Pay via Venmo</strong>Send $${total.toFixed(2)} to <strong>${cfg.handle}</strong>${cfg.link?` · <a href="${cfg.link}" target="_blank" style="color:var(--amber)">Open Venmo</a>`:''}`;
+      break;
+  }
+  el.innerHTML = html;
+  el.classList.add('show');
+}
+
+async function placeOrder() {
+  const name = document.getElementById('co-name').value.trim();
+  const email = document.getElementById('co-email').value.trim();
+  const phone = document.getElementById('co-phone').value.trim();
+  const address = document.getElementById('co-address').value.trim();
+
+  if (!name || !email) { showToast('Please enter your name and email'); return; }
+  if (!address) { showToast('Please enter your shipping address'); return; }
+
+  const btn = document.getElementById('place-order-btn');
+  btn.disabled = true;
+  btn.textContent = 'Placing Order…';
+
+  const orderData = {
+    guest_name: name,
+    guest_email: email,
+    guest_phone: phone,
+    shipping_address: address,
+    payment_method: selectedPayment,
+    items: cart.map(i => ({ id: i.id, name: i.name, price: i.price, qty: i.qty }))
+  };
+
+  let orderId = null;
+  if (API_BASE) {
+    try {
+      const r = await fetch(`${API_BASE}/api/orders`, {
+        method: 'POST',
+        headers: {'Content-Type':'application/json'},
+        body: JSON.stringify(orderData)
+      });
+      const data = await r.json();
+      if (data.order_id) orderId = data.order_id;
+    } catch(e) {}
+  } else {
+    orderId = 'DEMO-' + Date.now().toString().slice(-6);
+  }
+
+  // Show success
+  const cfg = PAYMENT_CONFIG[selectedPayment];
+  const total = cart.reduce((s,i) => s+i.price*i.qty, 0);
+  document.getElementById('checkout-body').innerHTML = `
+    <div class="success-state">
+      <div class="check">🎉</div>
+      <h3>Order Placed!</h3>
+      <p>
+        ${orderId ? `Order #${orderId} · ` : ''}Thank you, <strong>${escHtml(name)}</strong>!<br/><br/>
+        Please send <strong>$${total.toFixed(2)}</strong> via <strong>${cfg.label}</strong> to <strong>${cfg.handle}</strong> to complete your order.<br/><br/>
+        ${cfg.link ? `<a href="${cfg.link}" target="_blank" class="btn-primary" style="display:inline-block;margin:8px 0 16px">Open ${cfg.label} →</a><br/>` : ''}
+        We'll confirm and ship within 3–5 business days.<br/>
+        Questions? <a href="mailto:support@wizdevtech.com" style="color:var(--amber)">support@wizdevtech.com</a> or call <a href="tel:3214608761" style="color:var(--amber)">321-460-8761</a>
+      </p>
+      <button class="btn-primary" onclick="closeCheckout()">Continue Shopping</button>
+    </div>`;
+
+  cart = [];
+  updateCartUI();
+}
+
+// ── FEEDBACK ───────────────────────────────────────────────
+function setRating(r) {
+  selectedRating = r;
+  document.querySelectorAll('#star-input span').forEach((s,i) => {
+    s.classList.toggle('active', i < r);
+  });
+}
+setRating(5); // default
+
+async function submitFeedback() {
+  const name = document.getElementById('fb-name').value.trim();
+  const body = document.getElementById('fb-body').value.trim();
+  if (!name) { showToast('Please enter your name'); return; }
+  if (body.length < 10) { showToast('Please write a longer review (at least 10 characters)'); return; }
+
+  if (API_BASE) {
+    try {
+      const r = await fetch(`${API_BASE}/api/feedback`, {
+        method: 'POST',
+        headers: {'Content-Type':'application/json'},
+        body: JSON.stringify({ guest_name: name, rating: selectedRating, body })
+      });
+      const data = await r.json();
+      if (data.error) throw new Error(data.error);
+    } catch(e) {
+      // Fail silently and still show success
+    }
+  }
+
+  showToast('Thank you for your review! It will appear after approval.');
+  document.getElementById('fb-name').value = '';
+  document.getElementById('fb-body').value = '';
+  setRating(5);
+}
+
+// ── CONTACT FORM ──────────────────────────────────────────
+async function submitContact() {
+  const name = document.getElementById('cf-name').value.trim();
+  const contact = document.getElementById('cf-contact').value.trim();
+  const message = document.getElementById('cf-message').value.trim();
+  if (!name || !contact) { showToast('Please enter your name and contact info'); return; }
+
+  if (API_BASE) {
+    try {
+      await fetch(`${API_BASE}/api/contact`, {
+        method: 'POST',
+        headers: {'Content-Type':'application/json'},
+        body: JSON.stringify({ name, contact, message })
+      });
+    } catch(e) {}
+  }
+
+  showToast(`Message sent! We'll get back to you soon, ${name}.`);
+  document.getElementById('cf-name').value = '';
+  document.getElementById('cf-contact').value = '';
+  document.getElementById('cf-message').value = '';
+}
+
+// ── UTILS ──────────────────────────────────────────────────
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3500);
+}
+
+function escHtml(str) {
+  if (!str) return '';
+  return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+// ── KEYBOARD NAV ──────────────────────────────────────────
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') { closeCart(); closeCheckout(); }
+});
+
+// ── START ─────────────────────────────────────────────────
+init();
+</script>
+</body>
+</html>
